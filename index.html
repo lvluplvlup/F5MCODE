@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>F5MCODE Editor</title>
+
+<style>
+body {
+    background:#0d0d0d;
+    color:#00ffcc;
+    font-family:Arial;
+    text-align:center;
+    padding:20px;
+}
+h1 { color:#00ffff; }
+textarea {
+    width:95%;
+    height:300px;
+    background:#000;
+    color:#00ff00;
+    border:2px solid #00ffff;
+    border-radius:8px;
+    padding:10px;
+    font-size:15px;
+}
+button {
+    background:#00ffcc;
+    border:none;
+    padding:10px 20px;
+    margin:5px;
+    font-size:16px;
+    border-radius:6px;
+    cursor:pointer;
+}
+pre {
+    background:#000;
+    color:#ffff00;
+    padding:10px;
+    border-radius:8px;
+    margin-top:10px;
+    text-align:left;
+    white-space:pre-wrap;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🔥 F5MCODE Editor 🔥</h1>
+
+<textarea id="code" placeholder="أكتب كود F5MCODE هنا..."></textarea>
+
+<br>
+
+<button onclick="runCode()">تشغيل</button>
+<button onclick="translateCode()">تحويل إلى Python</button>
+<button onclick="downloadCommands()">تحميل أوامر اللغة</button>
+
+<pre id="output"></pre>
+<div id="download-python-btn"></div>
+
+<script src="parser.js"></script>
+
+<script>
+/* ================= تشغيل ================= */
+function runCode(){
+    document.getElementById("output").textContent =
+    "✅ كود F5MCODE جاهز";
+}
+
+/* ================= تحويل ================= */
+function translateCode(){
+    let code = document.getElementById("code").value;
+    let py = translateF5M(code);
+    document.getElementById("output").textContent = py;
+
+    let div = document.getElementById("download-python-btn");
+    div.innerHTML = "";
+
+    let btn = document.createElement("button");
+    btn.textContent = "تحميل البايثون 🔏";
+    btn.onclick = () => downloadPython(py);
+    div.appendChild(btn);
+}
+
+/* ================= تحميل بايثون ================= */
+function downloadPython(py){
+    let blob = new Blob([py], {type:"text/plain"});
+    let a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "F5M.log.py";
+    a.click();
+}
+
+/* ================= تحميل commands.json ================= */
+function downloadCommands(){
+    fetch("commands.json")
+    .then(r => r.blob())
+    .then(b => {
+        let a = document.createElement("a");
+        a.href = URL.createObjectURL(b);
+        a.download = "commands.json";
+        a.click();
+    });
+}
+</script>
+
+<!-- ================== الحماية ================== -->
+<script>
+function blockThief(){
+    document.body.innerHTML = `
+    <div style="
+        background:black;
+        color:red;
+        height:100vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:30px;
+        text-align:center;
+    ">
+        🚫 أنت محظور يا حرامي <br>
+        تم رصد محاولة سرقة ملفات الموقع
+    </div>`;
+    throw new Error("Blocked");
+}
+
+/* منع كليك يمين */
+document.addEventListener("contextmenu", e=>{
+    e.preventDefault(); blockThief();
+});
+
+/* منع Inspect */
+document.onkeydown = e=>{
+    if(
+        e.keyCode==123 ||
+        (e.ctrlKey && e.shiftKey && e.keyCode==73) ||
+        (e.ctrlKey && e.shiftKey && e.keyCode==74) ||
+        (e.ctrlKey && e.keyCode==85)
+    ){
+        blockThief();
+        return false;
+    }
+};
+
+/* كشف DevTools */
+setInterval(()=>{
+    let t = performance.now();
+    debugger;
+    if(performance.now()-t>100){
+        blockThief();
+    }
+},1000);
+
+/* كشف HTTrack و Bots */
+let ua = navigator.userAgent.toLowerCase();
+["httrack","wget","curl","python","scrapy"].forEach(b=>{
+    if(ua.includes(b)) blockThief();
+});
+</script>
+
+</body>
+</html>

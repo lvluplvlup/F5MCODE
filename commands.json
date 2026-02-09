@@ -1,0 +1,144 @@
+{
+  "اينف": "if",
+  "والا": "else",
+  "وإلا_اذا": "elif",
+  "كرر": "for",
+  "بينما": "while",
+  "عرف": "def",
+  "ارجع": "return",
+  "توقف": "break",
+  "كمل": "continue",
+  "مرر": "pass",
+
+  "صحيح": "True",
+  "خطأ": "False",
+  "لاشيء": "None",
+
+  "و": "and",
+  "أو": "or",
+  "ليس": "not",
+  "في": "in",
+  "من": "from",
+  "كاست": "as",
+
+  "اطبع": "print",
+  "ادخل": "input",
+  "طول": "len",
+  "نوع": "type",
+  "حول_نص": "str",
+  "حول_عدد": "int",
+  "حول_عشري": "float",
+  "حول_قائمة": "list",
+  "حول_قاموس": "dict",
+
+  "اضف": "append",
+  "احذف": "remove",
+  "افرغ": "clear",
+  "فرز": "sort",
+  "اعكس": "reverse",
+  "انسخ": "copy",
+
+  "افتح": "open",
+  "اقرأ": "read",
+  "اكتب": "write",
+  "اغلق": "close",
+  "ملف": "file",
+
+  "جرب": "try",
+  "امسك": "except",
+  "اخيرا": "finally",
+  "ارفع": "raise",
+
+  "استيراد": "import",
+  "وقت": "time",
+  "نوم": "sleep",
+  "عشوائي": "random",
+
+  "كلاس": "class",
+  "هذا": "self",
+  "انشئ": "__init__",
+
+  "ادخل_سكواد": "join_squad",
+  "اخرج_سكواد": "leave_squad",
+  "ابدأ_اللعبة": "start_game",
+  "اوقف_اللعبة": "stop_game",
+  "غير_القائد": "change_leader",
+
+  "ارسل": "send_message",
+  "همس": "whisper_message",
+  "بث": "broadcast",
+
+  "انتظر": "wait",
+  "تاخير": "sleep",
+
+  "اقفل_البوت": "stop_bot",
+  "اعادة_تشغيل": "restart_bot",
+  "تشغيل_البوت": "run_bot",
+
+  "عدد_اللاعبين": "player_count",
+  "اللاعب": "player",
+  "اسم_اللاعب": "player_name",
+  "ايدي_اللاعب": "player_id",
+  "صحة_اللاعب": "player_hp",
+  "مستوى_اللاعب": "player_level",
+
+  "لو_دخل_اللاعب": "on_player_join",
+  "لو_خرج_اللاعب": "on_player_leave",
+  "لو_مات_اللاعب": "on_player_dead",
+  "لو_فاز_اللاعب": "on_player_win",
+
+  "لو_دخل_سكواد": "on_squad_join",
+  "لو_خرج_سكواد": "on_squad_leave",
+  "لو_بدأت_اللعبة": "on_game_start",
+  "لو_انتهت_اللعبة": "on_game_end",
+
+  "شغل_امر": "execute_command",
+  "الغاء_امر": "cancel_command",
+
+  "تحقق": "check",
+  "سجل": "log",
+  "تحذير": "warning",
+  "خطأ_نظام": "system_error",
+
+  "اتصال": "connect",
+  "قطع_اتصال": "disconnect",
+  "ارسال_باكيت": "send_packet",
+  "استقبال_باكيت": "receive_packet",
+
+  "تشفير": "encrypt",
+  "فك_تشفير": "decrypt",
+
+  "قاعدة_بيانات": "database",
+  "ادخال": "insert",
+  "تحديث": "update",
+  "حذف": "delete",
+  "بحث": "select",
+
+  "تشغيل": "run",
+  "ايقاف": "stop",
+  "اعادة": "restart",
+
+  "مسار": "path",
+  "نظام": "os",
+  "اوامر": "commands",
+
+  "صوت": "sound",
+  "تشغيل_صوت": "play_sound",
+  "ايقاف_صوت": "stop_sound",
+
+  "صورة": "image",
+  "تحميل_صورة": "load_image",
+
+  "حدث": "event",
+  "استمع": "listen",
+
+  "وقت_حالي": "current_time",
+  "تاريخ": "date",
+  "ساعة": "hour",
+
+  "تأكيد": "confirm",
+  "الغاء": "cancel",
+
+  "مفعل": "enabled",
+  "معطل": "disabled"
+}
